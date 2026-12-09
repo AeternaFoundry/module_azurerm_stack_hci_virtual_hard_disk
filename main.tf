@@ -14,5 +14,15 @@ resource "azurerm_stack_hci_virtual_hard_disk" "stack_hci_virtual_hard_disks" {
   physical_sector_in_bytes = each.value.physical_sector_in_bytes
   storage_path_id          = each.value.storage_path_id
   tags                     = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
